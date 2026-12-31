@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="معرفی ربات BLACK CROW و راهنمای امکانات ستاد کلاغ سیاه">
+  <title>BLACK CROW | ستاد کلاغ سیاه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --white:#fff;--black:#080808;--ink:#111;--muted:#686868;--soft:#f4f4f2;
+      --line:#dededb;--line-dark:#343434;--card:#fff;--dark:#0b0b0b;
+      --radius:22px;--shadow:0 16px 45px #0000000c;--max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--white);color:var(--ink);font-family:Estedad,Tahoma,sans-serif;line-height:1.9;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    img{max-width:100%}
+    .container{width:min(var(--max),calc(100% - 38px));margin-inline:auto}
+    .section{padding:88px 0}
+    .section-head{max-width:760px;margin:0 auto 34px;text-align:center}
+    .kicker{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#6e6e6e}
+    h1,h2,h3,p{margin-top:0}
+    .section-head h2{font-size:clamp(1.75rem,4vw,2.8rem);line-height:1.35;margin:8px 0 10px;font-weight:900}
+    .section-head p{color:var(--muted);margin:0}
+    .latin{font-family:'Space Grotesk',sans-serif;direction:ltr;display:inline-block;letter-spacing:.025em}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border:1px solid var(--black);border-radius:999px;background:var(--black);color:var(--white);font-weight:800;transition:.2s;cursor:pointer}
+    .btn:hover{background:#333;transform:translateY(-2px)}
+    .btn.outline{background:transparent;color:var(--black)}
+    .btn.outline:hover{background:var(--black);color:white}
+    .btn.light{background:white;color:black;border-color:white}
+    .btn.light:hover{background:#e8e8e8}
+    .nav-wrap{position:sticky;top:0;z-index:50;background:#ffffffed;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:1.12rem;direction:ltr;white-space:nowrap}
+    .brand-mark{width:42px;height:42px;border-radius:14px;background:var(--black);color:white;display:grid;place-items:center;font-size:1.35rem}
+    .nav-links{display:flex;align-items:center;gap:24px;color:#3f3f3f;font-size:.88rem;font-weight:600}
+    .nav-links a:hover{color:#000;text-decoration:underline;text-underline-offset:6px}
+    .menu-toggle{display:none;border:1px solid var(--line);background:white;color:black;border-radius:12px;padding:7px 12px;font-size:1.1rem}
+    .hero{padding:62px 0 42px}
+    .hero-panel{position:relative;overflow:hidden;isolation:isolate;background:var(--black);color:white;border-radius:32px;padding:clamp(28px,5vw,65px);min-height:485px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:25px}
+    .hero-panel:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 80% 20%,#5555,transparent 32%),radial-gradient(circle at 20% 100%,#3338,transparent 33%)}
+    .hero-copy{position:relative;z-index:2}
+    .mini-label{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #ffffff55;border-radius:999px;color:#eee;font-size:.78rem;font-weight:700}
+    .hero h1{font-size:clamp(3rem,8vw,6.8rem);line-height:.98;font-weight:900;letter-spacing:-.045em;margin:19px 0 18px;direction:ltr;text-align:right}
+    .hero h1 span{display:block;font-family:Estedad,sans-serif;font-size:.28em;letter-spacing:0;direction:rtl;line-height:1.7;margin-top:18px;color:#dedede}
+    .hero-copy>p{max-width:610px;color:#d2d2d2;font-size:1.03rem;margin-bottom:22px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .hero-visual{min-height:330px;display:grid;place-items:center;position:relative}
+    .moon{position:absolute;width:min(350px,70vw);aspect-ratio:1;border:1px solid #ffffff45;border-radius:50%;background:radial-gradient(circle at 40% 35%,#555,#202020 45%,#080808 72%);box-shadow:0 0 0 20px #ffffff08,0 0 0 42px #ffffff05,inset 0 0 70px #ffffff14}
+    .moon:before,.moon:after{content:"";position:absolute;inset:12%;border:1px solid #ffffff38;border-radius:50%;transform:rotate(28deg) scaleX(1.25)}
+    .moon:after{transform:rotate(-35deg) scaleX(1.25)}
+    .raven{z-index:1;position:relative;font-size:clamp(10rem,20vw,16rem);line-height:1;filter:grayscale(1) drop-shadow(0 15px 22px #000)}
+    .crown{position:absolute;z-index:2;top:7%;right:18%;font-size:3.2rem;filter:grayscale(1)}
+    .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+    .hero-stat{padding:14px 12px;border:1px solid #ffffff28;border-radius:16px;background:#ffffff0a;text-align:center}
+    .hero-stat b{display:block;font-size:1.25rem;color:white;font-weight:900}
+    .hero-stat span{font-size:.75rem;color:#bbb}
+    .offer{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;padding:28px 30px;border:1px solid var(--line);border-radius:26px;background:var(--soft);box-shadow:var(--shadow)}
+    .offer h2{font-size:1.42rem;margin:0 0 6px;font-weight:900}
+    .offer p{margin:0;color:#555}
+    .bonus{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+    .bonus span{padding:7px 12px;border-radius:999px;background:white;border:1px solid #d6d6d3;font-size:.82rem;font-weight:700}
+    .price-box{min-width:260px;text-align:center}
+    .old-price{font-size:.98rem;color:#777;text-decoration:line-through}
+    .new-price{font-size:clamp(2rem,4vw,3.25rem);line-height:1.35;font-weight:900;letter-spacing:-.04em}
+    .discount{display:inline-block;padding:5px 13px;border-radius:999px;background:var(--black);color:white;font-size:.78rem;font-weight:800}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .feature-card{border:1px solid var(--line);border-radius:19px;padding:20px;background:white;box-shadow:var(--shadow);transition:.2s}
+    .feature-card:hover,.service:hover,.game-card:hover{transform:translateY(-4px);border-color:#777;box-shadow:0 18px 38px #00000012}
+    .feature-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+    .feature-icon{width:45px;height:45px;flex:0 0 45px;border-radius:14px;background:var(--black);color:white;display:grid;place-items:center;font-size:1.25rem}
+    .feature-card h3{margin:0;font-size:1.02rem;font-weight:900}
+    .feature-card p{font-size:.84rem;color:var(--muted);margin:0}
+    .feature-card a{display:inline-block;margin-top:11px;font-size:.82rem;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+    .games-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .game-card{overflow:hidden;border:1px solid var(--line);border-radius:22px;background:white;transition:.2s;box-shadow:var(--shadow)}
+    .game-image{height:225px;overflow:hidden;background:#111;position:relative}
+    .game-image img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.08);transition:transform .45s}
+    .game-card:hover .game-image img{transform:scale(1.05)}
+    .game-image:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#000a)}
+    .game-title{position:absolute;right:17px;bottom:13px;z-index:2;color:white;font-size:1.18rem;font-weight:900}
+    .game-body{padding:17px 19px 20px}
+    .game-body h3{margin:0 0 5px;font-size:1.04rem}
+    .game-body p{color:var(--muted);font-size:.86rem;margin:0 0 12px}
+    .tags{display:flex;flex-wrap:wrap;gap:6px}
+    .tags span{font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:#444}
+    .mafia-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+    .mafia-art{height:205px;position:relative;overflow:hidden;border-radius:18px;background:#101010;border:1px solid #333}
+    .mafia-art svg{width:100%;height:100%;display:block}
+    .mafia-art span{position:absolute;right:12px;bottom:10px;color:white;background:#000b;padding:4px 10px;border-radius:999px;font-size:.78rem}
+    .guide-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    details.guide{border:1px solid var(--line);border-radius:17px;background:white;overflow:hidden;box-shadow:var(--shadow)}
+    details.guide[open]{border-color:#777}
+    details.guide summary{list-style:none;cursor:pointer;padding:17px 19px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:900}
+    details.guide summary::-webkit-details-marker{display:none}
+    details.guide summary:after{content:"＋";width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--black);color:white;font-size:1rem;flex:0 0 28px}
+    details.guide[open] summary:after{content:"−"}
+    .guide-content{padding:0 19px 19px;color:#4b4b4b;font-size:.88rem}
+    .guide-content p{margin:0 0 9px}
+    .guide-content ol,.guide-content ul{margin:8px 0 0;padding:0 21px 0 0}
+    .guide-content li{margin:5px 0}
+    .commands{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+    code.cmd{font-family:Estedad,Tahoma,sans-serif;direction:rtl;display:inline-block;padding:5px 9px;border:1px solid #d2d2d2;border-radius:9px;background:#f2f2f2;color:#111;font-size:.8rem}
+    .note{padding:12px 14px;background:#f1f1ef;border-right:3px solid #111;border-radius:10px;margin-top:12px;color:#444}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+    .service{min-height:110px;border:1px solid var(--line);border-radius:18px;background:white;padding:18px;display:flex;align-items:center;gap:13px;box-shadow:var(--shadow);transition:.2s}
+    .service-icon{filter:grayscale(1);width:42px;height:42px;display:grid;place-items:center;background:#111;color:#fff;border-radius:13px;font-size:1.1rem;flex:0 0 42px}
+    .service h3{font-size:1rem;margin:0;font-weight:900}
+    .about-grid{display:grid;grid-template-columns:1fr .75fr;gap:15px}
+    .about-main,.quote{border-radius:22px;padding:28px;background:var(--soft);border:1px solid var(--line)}
+    .about-main h3{font-size:1.55rem;margin:0 0 12px}
+    .about-main p,.quote p{color:#444;margin:0 0 12px}
+    .about-points{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:18px}
+    .about-point{border:1px solid #d8d8d5;background:#fff;border-radius:12px;padding:10px 12px;font-size:.82rem;font-weight:700}
+    .quote{filter:grayscale(1);background:#101010;color:white;display:flex;flex-direction:column;justify-content:center}
+    .quote strong{font-size:1.2rem;margin-bottom:12px}
+    .quote p{color:#ccc}
+    .quote small{color:#aaa;font-weight:700}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+    .step{border:1px solid var(--line);border-radius:18px;padding:20px;background:white}
+    .step-num{width:36px;height:36px;background:#111;color:white;border-radius:50%;display:grid;place-items:center;font-weight:900;font-family:'Space Grotesk',sans-serif}
+    .step h3{margin:11px 0 5px;font-size:1rem}
+    .step p{margin:0;color:var(--muted);font-size:.85rem}
+    .contact{border-radius:28px;background:#090909;color:white;padding:clamp(24px,4vw,42px);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+    .contact h2{font-size:clamp(1.6rem,3.5vw,2.4rem);margin:5px 0 8px}
+    .contact p{color:#c7c7c7;margin:0 0 15px}
+    .contact-ids{display:flex;flex-wrap:wrap;gap:9px}
+    .contact-id{display:flex;align-items:center;gap:10px;padding:7px 9px 7px 14px;border:1px solid #555;border-radius:999px;direction:ltr;font-family:'Space Grotesk',sans-serif}
+    .contact-id button{border:0;border-radius:999px;padding:5px 10px;background:white;color:black;font-family:Estedad,sans-serif;font-weight:800;cursor:pointer}
+    .contact-actions{display:grid;gap:9px;min-width:175px}
+    .footer{padding:28px 0 20px;border-top:1px solid var(--line);color:#555;font-size:.82rem}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .footer-brand{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:900;color:#111;direction:ltr}
+    .footer-note{text-align:center;margin-top:15px;color:#777}
+    .to-top{position:fixed;left:18px;bottom:18px;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#111;color:white;box-shadow:0 8px 25px #0003;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s;z-index:25}
+    .to-top.show{opacity:1;pointer-events:auto;transform:none}
+    .reveal{opacity:0;transform:translateY(15px);transition:opacity .55s,transform .55s}
+    .reveal.visible{opacity:1;transform:none}
+    @media(max-width:900px){.nav-links{gap:13px;font-size:.8rem}.hero-panel{grid-template-columns:1fr .75fr}.feature-grid,.games-grid,.service-grid{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr}.guide-list{grid-template-columns:1fr}}
+    @media(max-width:680px){.container{width:min(100% - 26px,var(--max))}.section{padding:64px 0}.nav{min-height:66px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:66px;right:13px;left:13px;background:white;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links a{padding:10px 8px;border-bottom:1px solid #eee}.nav-links a:last-child{border:0}.nav .btn{display:none}.hero{padding-top:25px}.hero-panel{grid-template-columns:1fr;padding:27px 22px;border-radius:24px;gap:4px}.hero-visual{min-height:235px;grid-row:1}.moon{width:215px}.raven{font-size:10rem}.crown{font-size:2rem;right:26%;top:5%}.hero h1{font-size:clamp(3.15rem,17vw,5rem);margin:10px 0 12px}.hero h1 span{font-size:.3em;margin-top:9px}.hero-copy>p{font-size:.91rem}.hero-stats{grid-template-columns:repeat(2,1fr)}.offer{grid-template-columns:1fr;padding:22px;text-align:center}.offer p{font-size:.88rem}.price-box{min-width:0}.bonus{justify-content:center}.feature-grid,.games-grid,.service-grid{grid-template-columns:1fr}.feature-card{min-height:0}.game-image{height:210px}.mafia-gallery{grid-template-columns:1fr}.mafia-art{height:195px}.about-points{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.contact{grid-template-columns:1fr;padding:25px 20px}.contact-actions{grid-template-columns:1fr 1fr}.contact-id{font-size:.82rem}.footer-inner{justify-content:center;text-align:center}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="nav container" aria-label="منوی اصلی">
+      <a class="brand" href="#home"><span class="brand-mark">♛</span><span class="latin">BLACK CROW</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#features">قابلیت ها</a>
+        <a href="#games">بازی ها</a>
+        <a href="#guide">راهنمای کامل</a>
+        <a href="#services">خدمات</a>
+        <a href="#about">درباره سازنده</a>
+        <a href="#contact">ارتباط</a>
+      </div>
+      <a class="btn" href="#price">خرید بات</a>
+    </nav>
+  </div>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <span class="mini-label">ستاد کلاغ سیاه</span>
+            <h1 class="latin">BLACK CROW<span>قدرت مدیریت و سرگرمی در یک بات</span></h1>
+            <p>من پروفسور عرشیا هستم و اینجا ربات BLACK CROW رو معرفی می کنم یک بات چندمنظوره با ابزارهای مدیریت گروه بازی های مجازی و امکانات اجتماعی</p>
+            <div class="hero-actions">
+              <a class="btn light" href="#price">مشاهده قیمت</a>
+              <a class="btn outline" style="border-color:#aaa;color:white" href="#guide">یادگیری امکانات</a>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat"><b>۴ ماه و ۱۳ روز</b><span>زمان ساخت</span></div>
+              <div class="hero-stat"><b>۱۰۸۸۹</b><span>تعداد خطوط</span></div>
+              <div class="hero-stat"><b>V35</b><span>نسخه بات</span></div>
+              <div class="hero-stat"><b>۱۲ بخش</b><span>امکانات اصلی</span></div>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="نشان کلاغ سیاه">
+            <div class="moon"></div><div class="raven">🐦‍⬛</div><div class="crown">♛</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="price" style="padding-bottom:25px">
+      <div class="offer reveal">
+        <div>
+          <h2>قیمت BLACK CROW</h2>
+          <p>با خرید بات یک عدد سایت و یک عدد سلف هم هدیه می گیری</p>
+          <div class="bonus"><span>یک عدد سایت هدیه</span><span>یک عدد سلف هدیه</span></div>
+        </div>
+        <div class="price-box">
+          <div class="old-price">۲۰۰۰۰۰۰ تومان</div>
+          <div class="new-price">۱۷۵۰۰۰۰</div>
+          <div class="discount">تومان با تخفیف ویژه</div>
+          <div style="margin-top:15px"><a class="btn" href="#contact">سفارش بات</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal"><span class="kicker">امکانات BLACK CROW</span><h2>همه چیز در یک ربات</h2><p>هر بخش رو باز کن و راهنمای استفاده از همون بخش رو ببین</p></div>
+        <div class="grid feature-grid">
+          <article class="feature-card reveal"><div class="feature-top"><span class="feature-icon">♜</span><h3>مدیریت گروه</h3></div><p>مدیریت اعضا و کنترل پیام ها</p><a href="#guide-admin">راهنمای مدیریت</a></article>
+          <article class="feature-card reveal"><div class="feature-top"><span class="feature-icon">◈</span><h3>امنیت پیشرفته</h3></div><p>فیلترها و محافظت از گروه</p><a href="#guide-security">راهنمای امنیت</a></article>
+          <article class="feature-card reveal"><div class="feature-top"><span class="feature-icon">⌘</span><h3>ابزارهای خودکار</h3></div><p>زمان بندی پیام و پاسخ خودکار</p><a href="#guide-auto">راهنمای ابزارهای خودکار</a></article>
+          <article class="feature-card reveal"><div class="feature-top"><span class="feature-icon">♟</span><h3>بازی میویی</h3></div><p>پرورش گربه و جمع آوری امتیاز</p><a href="#guide-cats">راهنمای بازی میویی</a></article>
+          <article class="feature-card reveal"><div class="feature-top"><span class="feature-icon">▣</span><h3>بازی سیش</h3></div><p>اقتصاد و زندگی مجازی</p><a href="#guide-sish">راهنمای بازی سیش</a></article>
+          <article class="feature-card reveal"><div class="feature-top"><span class="feature-icon">♛</span><h3>مافیا و معما</h3></div><p>بازی گروهی و رقابت دوستانه</p><a href="#guide-mafia">راهنمای بازی ها</a></article>
+          <article class="feature-card reveal"><div class="feature-top"><span class="feature-icon">▤</span><h3>استودیوی رسانه</h3></div><p>ابزارهای ساخت و ویرایش تصویر</p><a href="#guide-media">راهنمای استودیو</a></article>
+          <article class="feature-card reveal"><div class="feature-top"><span class="feature-icon">♧</span><h3>امکانات اجتماعی</h3></div><p>پروفایل و اعتبار و رویدادها</p><a href="#guide-social">راهنمای اجتماعی</a></article>
+          <article class="feature-card reveal"><div class="feature-top"><span class="feature-icon">▦</span><h3>شهر و فصل ها</h3></div><p>ساخت شهر و تورنمنت گروهی</p><a href="#guide-city">راهنمای شهر و فصل</a></article>
+          <article class="feature-card reveal"><div class="feature-top"><span class="feature-icon">✉</span><h3>پشتیبانی و نقش ها</h3></div><p>تیکت و اعتراض و دسترسی تیم</p><a href="#guide-support">راهنمای پشتیبانی</a></article>
+          <article class="feature-card reveal"><div class="feature-top"><span class="feature-icon">◉</span><h3>تیم ها و لیگ</h3></div><p>ساخت تیم و رقابت فصلی</p><a href="#guide-teams">راهنمای تیم ها</a></article>
+          <article class="feature-card reveal"><div class="feature-top"><span class="feature-icon">⚙</span><h3>پنل مالک</h3></div><p>بکاپ و گزارش و وضعیت ربات</p><a href="#guide-owner">راهنمای مالک</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="games" style="background:#f4f4f2">
+      <div class="container">
+        <div class="section-head reveal"><span class="kicker">دنیای بازی ها</span><h2>بازی کن و پیشرفت کن</h2><p>بخش های سرگرمی BLACK CROW رو ببین و راهنمای هر کدوم رو بخون</p></div>
+        <div class="games-grid">
+          <article class="game-card reveal"><div class="game-image"><img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=1100&q=85" alt="گربه برای بازی میویی" loading="lazy"><span class="game-title">بازی میویی</span></div><div class="game-body"><h3>میو میو و دنیای گربه ها</h3><p>گربه بخر ازش مراقبت کن و سطحش رو بالا ببر</p><div class="tags"><span>گربه</span><span>فروشگاه</span><span>مسابقه</span><span>کارت</span></div></div></article>
+          <article class="game-card reveal"><div class="game-image"><img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1100&q=85" alt="گربه برای کلکسیون بازی" loading="lazy"><span class="game-title">کلکسیون گربه ها</span></div><div class="game-body"><h3>گربه های کمیاب</h3><p>گربه های مختلف جمع کن و ماموریت های بازی رو کامل کن</p><div class="tags"><span>سطح</span><span>تجربه</span><span>ماموریت</span><span>دستاورد</span></div></div></article>
+          <article class="game-card reveal"><div class="game-image"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1100&q=85" alt="شهر برای بازی سیش" loading="lazy"><span class="game-title">بازی سیش</span></div><div class="game-body"><h3>اقتصاد و زندگی مجازی</h3><p>شغل انتخاب کن درآمد بگیر و کسب و کار بساز</p><div class="tags"><span>اقتصاد</span><span>کسب و کار</span><span>خانواده</span><span>لیگ</span></div></div></article>
+        </div>
+        <div class="section-head reveal" style="margin-top:48px;margin-bottom:20px"><span class="kicker">بازی گروهی</span><h2 style="font-size:1.8rem">فضای بازی مافیا</h2></div>
+        <div class="mafia-gallery">
+          <div class="mafia-art"><svg viewBox="0 0 360 220" role="img" aria-label="تصویر گرافیکی مافیای شب"><defs><linearGradient id="noir1" x2="0" y2="1"><stop stop-color="#555"/><stop offset="1" stop-color="#080808"/></linearGradient></defs><rect width="360" height="220" fill="url(#noir1)"/><circle cx="180" cy="73" r="65" fill="#aaa" opacity=".12"/><g fill="#080808"><path d="M28 220q3-79 51-103 47 24 52 103zM123 220q4-120 57-137 52 17 57 137zM237 220q4-78 49-103 45 25 50 103z"/><path d="M57 112l12-26h47l12 26-15 10H72zM145 84l13-29h48l13 29-15 12h-44zM255 112l12-26h43l12 26-14 10h-39z"/></g><path d="M0 191h360" stroke="#aaa" stroke-width="2" opacity=".4"/></svg><span>شب مافیا</span></div>
+          <div class="mafia-art"><svg viewBox="0 0 360 220" role="img" aria-label="تصویر گرافیکی نقش های مافیا"><defs><linearGradient id="noir2" x2="1" y2="1"><stop stop-color="#777"/><stop offset=".55" stop-color="#292929"/><stop offset="1" stop-color="#060606"/></linearGradient></defs><rect width="360" height="220" fill="url(#noir2)"/><path d="M0 0h360v220H0z" fill="#fff" opacity=".04"/><path d="M98 220q5-118 82-142 77 24 82 142z" fill="#050505"/><path d="M117 91l17-34h94l17 34-21 17h-86z" fill="#050505"/><path d="M145 122l35 47 35-47" fill="none" stroke="#bdbdbd" stroke-width="4" opacity=".65"/><path d="M25 220l49-89M335 220l-49-89" stroke="#ddd" stroke-width="2" opacity=".4"/><circle cx="180" cy="111" r="5" fill="#ddd"/></svg><span>نقش های مخفی</span></div>
+          <div class="mafia-art"><svg viewBox="0 0 360 220" role="img" aria-label="تصویر گرافیکی جلسه مافیا"><defs><linearGradient id="noir3" x2="0" y2="1"><stop stop-color="#383838"/><stop offset="1" stop-color="#050505"/></linearGradient></defs><rect width="360" height="220" fill="url(#noir3)"/><ellipse cx="180" cy="195" rx="175" ry="28" fill="#ddd" opacity=".12"/><g fill="#050505"><path d="M5 220q3-64 38-80 36 16 39 80zM83 220q3-90 45-108 43 18 46 108zM179 220q3-97 46-115 44 18 47 115zM270 220q3-64 39-80 37 16 40 80z"/><path d="M17 145l10-19h39l10 19-12 9H28zM99 118l11-23h42l11 23-13 10h-38zM196 114l11-23h42l11 23-13 10h-38zM280 145l10-19h38l10 19-11 9h-36z"/></g><path d="M180 18v55M159 39h42" stroke="#eee" stroke-width="2" opacity=".6"/></svg><span>رای گیری گروهی</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="guide">
+      <div class="container">
+        <div class="section-head reveal"><span class="kicker">آموزش استفاده</span><h2>راهنمای همه بخش ها</h2><p>روی هر عنوان بزن تا روش استفاده و نمونه دستورها نمایش داده بشه</p></div>
+        <div class="guide-list">
+          <details class="guide reveal" id="guide-admin"><summary>مدیریت گروه</summary><div class="guide-content"><p>بات رو به گروه اضافه کن و دسترسی های لازم رو بهش بده بعد دستورها رو در گروه استفاده کن</p><ol><li>برای اخطار سکوت بن و اخراج روی پیام عضو ریپلای کن</li><li>برای حذف پیام روی همون پیام ریپلای کن</li><li>برای دیدن آمار از دستور آمار استفاده کن</li><li>برای نمایش پنل مدیریت دستور پنل رو بزن</li></ol><div class="commands"><code class="cmd">اخطار</code><code class="cmd">سکوت</code><code class="cmd">رفع سکوت</code><code class="cmd">بن</code><code class="cmd">آن بن</code><code class="cmd">اخراج</code><code class="cmd">حذف</code><code class="cmd">قفل</code><code class="cmd">آمار</code><code class="cmd">تنظیم خوشامد</code><code class="cmd">قوانین</code></div><div class="note">دستورهای مربوط به اعضا باید با ریپلای روی پیام همان عضو ارسال بشن</div></div></details>
+
+          <details class="guide reveal" id="guide-security"><summary>امنیت پیشرفته</summary><div class="guide-content"><p>برای تنظیم امنیت از پنل یا دستورهای زیر استفاده کن</p><div class="commands"><code class="cmd">تنظیمات امنیت گروه</code><code class="cmd">ضد لینک</code><code class="cmd">ضدفلود روشن</code><code class="cmd">ضدفلود خاموش</code><code class="cmd">حد ضدفلود 8</code><code class="cmd">زمان ضدفلود 8</code><code class="cmd">کپچا روشن</code><code class="cmd">کپچا خاموش</code><code class="cmd">فیلتر شماره روشن</code><code class="cmd">فیلتر تبلیغ روشن</code><code class="cmd">ضدحمله روشن</code><code class="cmd">محدودیت تازه وارد روشن</code></div><p>برای اعتماد به یک عضو روی پیامش ریپلای کن و اعتماد یا لغو اعتماد رو بفرست</p><p>برای دیدن گزارش مدیران و برگرداندن آخرین اقدام از فرمان های مربوط استفاده کن</p><div class="note">برای عملکرد ابزارهای امنیتی بات باید دسترسی مدیریتی کافی داشته باشه</div></div></details>
+
+          <details class="guide reveal" id="guide-auto"><summary>ابزارهای خودکار گروه</summary><div class="guide-content"><p>پاسخ خودکار با یک کلیدواژه و پاسخ دلخواه ساخته میشه</p><div class="commands"><code class="cmd">پاسخ خودکار افزودن | سلام | سلام خوش اومدی</code><code class="cmd">پاسخ خودکار حذف سلام</code><code class="cmd">پاسخ های خودکار</code></div><p>برای زمان بندی پیام تاریخ و ساعت و متن رو وارد کن</p><div class="commands"><code class="cmd">پیام های زمان بندی شده</code><code class="cmd">لغو پیام زمان بندی شده شناسه</code></div><p>برای زمان بندی متن از قالب تاریخ میلادی و ساعت استفاده کن</p><p>برای دیدن آمار تحلیلی گروه از آمار پیشرفته و برای مأموریت مشترک از مأموریت گروهی استفاده کن</p><div class="note">زمان بندی پیام بر اساس ساعت تهران در کد تنظیم شده</div></div></details>
+
+          <details class="guide reveal" id="guide-cats"><summary>بازی میویی</summary><div class="guide-content"><p>از منوی بازی میویی وارد شو و با امتیازهای بازی گربه بخر و ازش مراقبت کن</p><div class="commands"><code class="cmd">میو</code><code class="cmd">فروشگاه</code><code class="cmd">خرید گربه</code><code class="cmd">گربه های من</code><code class="cmd">غذا 1</code><code class="cmd">بازی</code><code class="cmd">شانه</code><code class="cmd">ماهیگیری</code><code class="cmd">روزانه</code><code class="cmd">مأموریت</code><code class="cmd">رتبه بندی</code><code class="cmd">دستاوردها</code></div><p>برای تغییر اسم گربه نمونه زیر رو بفرست</p><div class="commands"><code class="cmd">اسم گربه 1 پشمالو</code><code class="cmd">مسابقه گربه</code><code class="cmd">کارت های گربه</code><code class="cmd">دریافت کارت هفتگی</code><code class="cmd">مأموریت هفتگی</code><code class="cmd">پوسته گربه</code><code class="cmd">ظاهر گربه 1 کهکشانی</code></div><p>خانه و کوله پشتی و بانک هم از منوی بازی در دسترس هستن</p></div></details>
+
+          <details class="guide reveal" id="guide-sish"><summary>بازی سیش</summary><div class="guide-content"><p>ابتدا ربات رو در گفتگوی خصوصی استارت کن بعد در گروه هم از بازی سیش استفاده کن</p><div class="commands"><code class="cmd">پروفایل</code><code class="cmd">سیش</code><code class="cmd">سیش آمار</code><code class="cmd">سیش جدول</code><code class="cmd">انتقال سیش 50</code><code class="cmd">کارخانه سیش</code><code class="cmd">بازار سیش</code><code class="cmd">شغل</code><code class="cmd">شغل معدنچی</code><code class="cmd">کار</code><code class="cmd">بانک سیش</code><code class="cmd">سپرده سیش 100</code><code class="cmd">برداشت سیش 100</code></div><p>برای خرید ماشین از خرید ماشین و برای خرید وسیله از خرید سیش استفاده کن</p><div class="commands"><code class="cmd">طایفه نام</code><code class="cmd">دعوت طایفه</code><code class="cmd">پیوستن طایفه</code><code class="cmd">ازدواج</code><code class="cmd">مسابقه ماشین</code><code class="cmd">باشگاه</code><code class="cmd">زندان سیش</code><code class="cmd">بیمارستان سیش</code><code class="cmd">درمان سیش</code><code class="cmd">لیگ سیش</code></div><p>سیستم خانواده شامل کودک مدرسه و دانشگاه هم میشه و بازار پیشرفته وسایل این بخش رو ارائه میده</p><div class="note">فرمان های بازی سیش در گفتگوی خصوصی ربات هم به استارت اولیه نیاز دارن</div></div></details>
+
+          <details class="guide reveal" id="guide-mafia"><summary>مافیا و اتاق معما</summary><div class="guide-content"><p>برای مافیا از منوی بازی وارد بخش مافیا شو و بازیکنان رو وارد اتاق کن</p><p>حداقل چهار بازیکن برای شروع نیاز هست و نقش ها به صورت خصوصی ارسال میشن</p><div class="commands"><code class="cmd">مافیا</code><code class="cmd">مافیا شناسه</code><code class="cmd">نجات شناسه</code><code class="cmd">استعلام شناسه</code><code class="cmd">محافظت شناسه</code><code class="cmd">رأی شناسه</code><code class="cmd">روز</code><code class="cmd">شب</code><code class="cmd">پایان_مافیا</code></div><p>برای اتاق معما در گروه شروع اتاق معما رو بزن و پاسخ ها رو با فرمان پاسخ معما بفرست</p><div class="commands"><code class="cmd">شروع اتاق معما</code><code class="cmd">اتاق معما</code><code class="cmd">پاسخ معما جواب</code><code class="cmd">بستن اتاق معما</code></div><div class="note">فرمان های روز شب و بستن بازی مخصوص مدیر گروه هستن</div></div></details>
+
+          <details class="guide reveal" id="guide-media"><summary>استودیوی رسانه</summary><div class="guide-content"><p>برای ویرایش عکس یا گیف اول روی فایل موردنظر ریپلای کن بعد دستور رو بفرست</p><div class="commands"><code class="cmd">ساخت استیکر</code><code class="cmd">واترمارک متن دلخواه</code><code class="cmd">تغییر اندازه 512</code><code class="cmd">فشرده سازی تصویر</code><code class="cmd">ساخت گیف متن دلخواه</code></div><p>برای ساخت تصویر متنی بدون ریپلای از دستورهای زیر استفاده کن</p><div class="commands"><code class="cmd">ساخت آواتار متن دلخواه</code><code class="cmd">ساخت بنر متن دلخواه</code></div><div class="note">برای پردازش عکس و گیف باید کتابخانه Pillow روی سرور نصب باشه</div></div></details>
+
+          <details class="guide reveal" id="guide-social"><summary>امکانات اجتماعی</summary><div class="guide-content"><p>پروفایل و اعتبار برای نمایش وضعیت اعضا استفاده میشن</p><div class="commands"><code class="cmd">پروفایل</code><code class="cmd">اعتبار</code><code class="cmd">تشکر</code><code class="cmd">نظرسنجی | پرسش | گزینه اول | گزینه دوم</code></div><p>برای تشکر روی پیام عضو ریپلای کن و تشکر رو بفرست</p><p>برای ایجاد رویداد عنوان و زمان رو وارد کن</p><div class="commands"><code class="cmd">رویداد</code><code class="cmd">پیشنهاد متن پیشنهادی</code><code class="cmd">پیشنهادها</code></div><p>برای ساخت رویداد عنوان و تاریخ و ساعت و توضیحات رو با جداکننده های عمودی وارد کن</p><p>مدیرها میتونن پیشنهادها رو از داخل گروه بررسی کنن</p></div></details>
+
+          <details class="guide reveal" id="guide-city"><summary>شهر مجازی و فصل ها</summary><div class="guide-content"><p>شهر خودت رو بساز و ساختمان های مختلف بهش اضافه کن</p><div class="commands"><code class="cmd">شهر من</code><code class="cmd">ساخت شهر</code><code class="cmd">ساخت ساختمان پارک</code><code class="cmd">بازدید شهر</code><code class="cmd">دانشنامه گربه</code><code class="cmd">گذر فصل</code><code class="cmd">جایزه فصل 1</code><code class="cmd">مدال ها</code></div><p>برای تورنمنت مدیر گروه عنوان مسابقه رو ثبت میکنه و گروه ها میتونن وارد رقابت بشن</p><div class="commands"><code class="cmd">تورنمنت جدید عنوان</code><code class="cmd">ورود تورنمنت 1</code><code class="cmd">تورنمنت ها</code><code class="cmd">پایان تورنمنت 1</code></div></div></details>
+
+          <details class="guide reveal" id="guide-support"><summary>پشتیبانی و نقش ها</summary><div class="guide-content"><p>اعضا میتونن تیکت یا اعتراض ثبت کنن و تیم پشتیبانی جواب رو در گفتگوی خصوصی ارسال میکنه</p><div class="commands"><code class="cmd">تیکت متن درخواست</code><code class="cmd">اعتراض متن درخواست</code><code class="cmd">تیکت ها</code><code class="cmd">اعتراض ها</code><code class="cmd">پاسخ تیکت شماره متن</code></div><p>مالک یا مدیر میتونه نقش مدیر ارشد ناظر یا پشتیبان رو با ریپلای تعیین کنه</p><div class="commands"><code class="cmd">نقش دادن مدیر ارشد</code><code class="cmd">نقش دادن ناظر</code><code class="cmd">نقش دادن پشتیبان</code><code class="cmd">نقش ها</code><code class="cmd">لغو نقش</code></div><p>فرمان اختصاصی گروه هم قابل ساخت و حذف هست</p><div class="commands"><code class="cmd">فرمان ساز افزودن | عبارت | پاسخ</code><code class="cmd">فرمان ساز حذف عبارت</code><code class="cmd">فرمان های من</code></div></div></details>
+
+          <details class="guide reveal" id="guide-teams"><summary>تیم ها و لیگ</summary><div class="guide-content"><p>بازیکنان میتونن تیم تشکیل بدن و برای فصل ها امتیاز جمع کنن</p><div class="commands"><code class="cmd">ساخت تیم نام</code><code class="cmd">دعوت تیم</code><code class="cmd">پیوستن تیم</code><code class="cmd">ترک تیم</code><code class="cmd">تیم من</code><code class="cmd">لیگ تیم ها</code><code class="cmd">لیگ فصل</code></div><p>برای دعوت بازیکن روی پیامش ریپلای کن</p></div></details>
+
+          <details class="guide reveal" id="guide-owner"><summary>پنل مالک ربات</summary><div class="guide-content"><p>این فرمان ها مخصوص مالک ربات هستن</p><div class="commands"><code class="cmd">/backup</code><code class="cmd">/restore</code><code class="cmd">/status</code><code class="cmd">/delete_my_data</code><code class="cmd">/v3health</code><code class="cmd">/v3export csv</code><code class="cmd">/v3export json</code></div><p>با این ابزارها میشه نسخه پشتیبان تهیه کرد وضعیت ربات رو دید و گزارش خروجی گرفت</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services" style="background:#f4f4f2">
+      <div class="container">
+        <div class="section-head reveal"><span class="kicker">خدمات ستاد کلاغ سیاه</span><h2>خدمات ما</h2></div>
+        <div class="service-grid">
+          <article class="service reveal"><span class="service-icon">◉</span><h3>اک مجازی</h3></article>
+          <article class="service reveal"><span class="service-icon">🎙</span><h3>مایک</h3></article>
+          <article class="service reveal"><span class="service-icon">⌨</span><h3>کیبورد تایپری</h3></article>
+          <article class="service reveal"><span class="service-icon">🤖</span><h3>ساخت بات</h3></article>
+          <article class="service reveal"><span class="service-icon">⚙</span><h3>ساخت سلف</h3></article>
+          <article class="service reveal"><span class="service-icon">▣</span><h3>ساخت سایت</h3></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal"><span class="kicker">ستاد کلاغ سیاه</span><h2>درباره سازنده</h2></div>
+        <div class="about-grid">
+          <div class="about-main reveal">
+            <h3>من <span class="latin">PROFESSOR ARSHIA</span> هستم</h3>
+            <p>مالک ستاد کلاغ سیاه هستم و توسعه اصلی BLACK CROW رو به تنهایی انجام دادم</p>
+            <p>برای ساخت بات چهار ماه و سیزده روز زمان گذاشتم و نسخه معرفی شده ده هزار و هشتصد و هشتاد و نه خط کد داره</p>
+            <p>در برنامه نویسی و توسعه بات به صورت تکی کار میکنم و برای ساخت همین سایت از کمک رفیقم استفاده کردم</p>
+            <div class="about-points"><div class="about-point">مالکیت ستاد کلاغ سیاه</div><div class="about-point">سازنده پروفسور عرشیا</div><div class="about-point">توسعه بات به صورت تکی</div><div class="about-point">ساخت سایت با کمک رفیق</div></div>
+          </div>
+          <aside class="quote reveal"><strong>قانون ستاد کلاغ سیاه 😹🫡</strong><p>هرکی بهمون توهین کنه با تکنیک های ناشناخته جوابشو با کیفیت کارمون میدیم</p><small>ستاد کلاغ سیاه</small></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:15px">
+      <div class="container">
+        <div class="section-head reveal"><span class="kicker">سفارش بات</span><h2>روش دریافت BLACK CROW</h2></div>
+        <div class="steps">
+          <article class="step reveal"><span class="step-num">01</span><h3>پیام بده</h3><p>از طریق تلگرام یا بله پیام بده</p></article>
+          <article class="step reveal"><span class="step-num">02</span><h3>هماهنگی</h3><p>درباره نسخه و شرایط تحویل هماهنگ میکنیم</p></article>
+          <article class="step reveal"><span class="step-num">03</span><h3>تحویل</h3><p>بات و هدیه های خرید رو تحویل میگیری</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" style="padding-top:20px;padding-bottom:55px">
+      <div class="container">
+        <div class="contact reveal">
+          <div>
+            <span class="kicker" style="color:#aaa">ارتباط مستقیم</span>
+            <h2>برای سفارش و اطمینان از هویت من پیام بده</h2>
+            <p>جهت جلوگیری از جعل هویت فقط از آیدی های زیر پیام بدید</p>
+            <div class="contact-ids">
+              <div class="contact-id"><span>@arshiaXR</span><button type="button" data-copy="@arshiaXR">کپی</button></div>
+              <div class="contact-id"><span>@arshia_professor</span><button type="button" data-copy="@arshia_professor">کپی</button></div>
+            </div>
+          </div>
+          <div class="contact-actions">
+            <a class="btn light" href="https://t.me/arshiaXR" target="_blank" rel="noopener">تلگرام</a>
+            <a class="btn outline" style="color:white;border-color:#777" href="https://ble.ir/arshia_professor" target="_blank" rel="noopener">بله</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">BLACK CROW</div>
+      <div>ستاد کلاغ سیاه با مالکیت پروفسور عرشیا</div>
+      <a href="#home">بازگشت به بالا</a>
+    </div>
+    <div class="container footer-note">BLACK CROW</div>
+  </footer>
+  <a class="to-top" id="toTop" href="#home" aria-label="بازگشت به بالا">↑</a>
+
+  <script>
+    const menuToggle=document.getElementById('menuToggle');
+    const navLinks=document.getElementById('navLinks');
+    menuToggle.addEventListener('click',()=>{
+      const opened=navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded',String(opened));
+      menuToggle.textContent=opened?'×':'☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      menuToggle.textContent='☰';
+    }));
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+    }),{threshold:.08});
+    document.querySelectorAll('.reveal').forEach(item=>observer.observe(item));
+    const toTop=document.getElementById('toTop');
+    window.addEventListener('scroll',()=>toTop.classList.toggle('show',window.scrollY>500),{passive:true});
+    document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{
+      const value=button.dataset.copy;
+      try{await navigator.clipboard.writeText(value);button.textContent='کپی شد';}
+      catch{button.textContent=value;}
+      setTimeout(()=>button.textContent='کپی',1300);
+    }));
+  </script>
+</body>
+</html>
